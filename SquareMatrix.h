@@ -11,7 +11,7 @@ public:
 
     int Get(int row, int col) const;
 
-    const std::string &ToString() const;
+    std::string ToString() const;
 
     SquareMatrix operator+(const SquareMatrix &other) const;
     SquareMatrix operator*(const SquareMatrix &other) const;
