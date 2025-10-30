@@ -16,8 +16,8 @@ public:
     SquareMatrix operator+(const SquareMatrix &other) const;
     SquareMatrix operator*(const SquareMatrix &other) const;
 
-    SquareMatrix SwapRows(int rowA, int rowB) const;
-    SquareMatrix SwapCols(int colA, int colB) const;
+    void SwapRows(int rowA, int rowB);
+    void SwapCols(int colA, int colB);
 
     int GetTrace() const;
     int GetSecondaryTrace() const;

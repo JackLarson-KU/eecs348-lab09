@@ -7,11 +7,19 @@ SquareMatrix::SquareMatrix(int size) : size(size)
 
 void SquareMatrix::Set(int row, int col, int value)
 {
+    if (row >= size || col >= size || row < 0 || col < 0)
+    {
+        throw "row or col are outside of range";
+    }
     data[Index(row, col)] = value;
 }
 
 int SquareMatrix::Get(int row, int col) const
 {
+    if (row >= size || col >= size || row < 0 || col < 0)
+    {
+        throw "row or col are outside of range";
+    }
     return data[Index(row, col)];
 }
 
@@ -36,32 +44,86 @@ std::string SquareMatrix::ToString() const
 
 SquareMatrix SquareMatrix::operator+(const SquareMatrix &other) const
 {
-    return SquareMatrix(size);
+    if (size != other.size)
+    {
+        throw "matrix sizes are mismatched";
+    }
+    SquareMatrix output = SquareMatrix(size);
+    for (int i = 0; i < size * size; i++)
+    {
+        output.data[i] = data[i] + other.data[i];
+    }
+    return output;
 }
 
 SquareMatrix SquareMatrix::operator*(const SquareMatrix &other) const
 {
-    return SquareMatrix(size);
+    if (size != other.size)
+    {
+        throw "matrix sizes are mismatched";
+    }
+    SquareMatrix output = SquareMatrix(size);
+    for (int row = 0; row < size; row++)
+    {
+        for (int col = 0; col < size; col++)
+        {
+            int value = 0;
+            for (int i = 0; i < size; i++)
+            {
+                value += data[Index(row, i)] * other.data[Index(i, col)];
+            }
+            output.Set(row, col, value);
+        }
+    }
+    return output;
 }
 
-SquareMatrix SquareMatrix::SwapRows(int rowA, int rowB) const
+void SquareMatrix::SwapRows(int rowA, int rowB)
 {
-    return SquareMatrix(size);
+    if (rowA >= size || rowB >= size || rowA < 0 || rowB < 0)
+    {
+        throw "row is outside of range";
+    }
+    for (int i = 0; i < size; i++)
+    {
+        int temp = data[Index(rowA, i)];
+        data[Index(rowA, i)] = data[Index(rowB, i)];
+        data[Index(rowB, i)] = temp;
+    }
 }
 
-SquareMatrix SquareMatrix::SwapCols(int colA, int colB) const
+void SquareMatrix::SwapCols(int colA, int colB)
 {
-    return SquareMatrix(size);
+    if (colA >= size || colB >= size || colA < 0 || colB < 0)
+    {
+        throw "col is outside of range";
+    }
+    for (int i = 0; i < size; i++)
+    {
+        int temp = data[Index(i, colA)];
+        data[Index(i, colA)] = data[Index(i, colB)];
+        data[Index(i, colB)] = temp;
+    }
 }
 
 int SquareMatrix::GetTrace() const
 {
-    return 0;
+    int value = 0;
+    for (int i = 0; i < size; i++)
+    {
+        value += data[Index(i, i)];
+    }
+    return value;
 }
 
 int SquareMatrix::GetSecondaryTrace() const
 {
-    return 0;
+    int value = 0;
+    for (int i = 0; i < size; i++)
+    {
+        value += data[Index(size - i - 1, i)];
+    }
+    return value;
 }
 
 int SquareMatrix::Index(int row, int col) const
