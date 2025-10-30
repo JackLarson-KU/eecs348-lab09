@@ -23,7 +23,7 @@ public:
     int GetSecondaryTrace() const;
 
 private:
-    int &At(int row, int col);
+    int Index(int row, int col) const;
     const int size;
     std::vector<int> data;
 };
