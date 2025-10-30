@@ -11,18 +11,19 @@ public:
 
     int Get(int row, int col) const;
 
-    // const std::string &ToString() const;
+    const std::string &ToString() const;
 
-    // SquareMatrix operator+(const SquareMatrix &other) const;
-    // SquareMatrix operator*(const SquareMatrix &other) const;
+    SquareMatrix operator+(const SquareMatrix &other) const;
+    SquareMatrix operator*(const SquareMatrix &other) const;
 
-    // SquareMatrix SwapRows(int rowA, int rowB) const;
-    // SquareMatrix SwapCols(int colA, int colB) const;
+    SquareMatrix SwapRows(int rowA, int rowB) const;
+    SquareMatrix SwapCols(int colA, int colB) const;
 
-    // int GetTrace() const;
-    // int GetSecondaryTrace() const;
+    int GetTrace() const;
+    int GetSecondaryTrace() const;
 
 private:
     int &At(int row, int col);
+    const int size;
     std::vector<int> data;
 };
